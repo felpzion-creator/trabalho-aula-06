@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meu primeiro site">
+    <meta name="keywords" content="site de currículo, procura de habilidades, site de impregabilidade">
+    <meta name="author" content="Felipe Scacco Rodrigues">
+    <title>Sobre - MySkills</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <h1><img src="img/myskills.png" alt="Heroi" width="60">MySkills</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <button id="toggle-theme">Modo Claro</button>
+        </ul>
+    </nav>
+</body>
+
+<main class="conteudo">
+    <h2 class="titulo-secundario">Nossa Trajetória: Transformando Potencial em Performance Real</h2>
+
+    <p>
+        A <strong>MySkills</strong> nasceu da necessidade de conectar o talento individual às demandas reais do mercado
+        de trabalho.
+        Diferente das redes sociais convencionais, surgimos com o propósito de ser uma rede social profissional que não
+        apenas lista experiências,
+        mas avalia e coloca em evidência as suas <strong>competências e habilidades</strong>.
+    </p>
+
+    <blockquote
+        style="font-style: italic; border-left: 5px solid rgb(255, 255, 255); padding-left: 15px; color: rgb(71, 132, 211);">
+        "O MySkills significa 'Minhas Habilidades'. É uma ferramenta para que headhunters e empresários possam te
+        encontrar através do que você realmente sabe fazer".
+    </blockquote>
+
+    <p>
+        Identificamos que o maior desafio dos profissionais era a falta de visibilidade técnica. Para resolver isso,
+        desenvolvemos um ecossistema
+        baseado em <strong>Engineering de Cargos e People Analytics</strong>.
+        Nossa tecnologia analisa personalidade e estados de ego para facilitar a tomada de decisão das empresas e
+        garantir que o profissional certo
+        esteja na vaga certa.
+    </p>
+
+    <p>
+        Hoje, somos o motor por trás do <strong>Portal Nacional de Vagas</strong>, funcionando como um arquivo dinâmico
+        onde você demonstra
+        sua prontidão para o mercado. Não somos apenas uma plataforma de currículos;
+        somos um sistema de ranqueamento inteligente que prepara você para o sucesso através de métricas e dados reais.
+    </p>
+
+    <p>
+        Seja através de nossas sequências de orientações em vídeo ou do suporte direto via e-book, a MySkills está aqui
+        para garantir que
+        sua jornada profissional seja estratégica, elegante e, acima de tudo, eficiente.
+    </p>
+    <hr>
+    <div class="video-centralizado"><br>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/FgXxdhVbbOk?si=5N8iOhjJHJhoemCd"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+
+</main>
+
+<footer class="rodape">
+    <div class="rodape-conteudo">
+        <div class="rodape-logo">
+            <h2>MySkills</h2>
+            <p>Suas competências em evidência.</p>
+        </div>
+
+        <div class="rodape-links">
+            <h3>Navegação</h3>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </div>
+
+        <div class="rodape-social">
+            <h3>Redes Sociais</h3>
+            <div class="icones-social">
+                <a href="https://www.instagram.com/myskillsoficial/" target="_blank">Instagram</a>
+                <a href="https://www.linkedin.com/showcase/perfilmyskills/about/" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+    </div>
+    <hr class="linha-rodape">
+    <p class="copyright">&copy; 2026 MySkills - Todos os direitos reservados por Felipe Scacco Rodrigues</p>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const btn = document.getElementById('toggle-theme');
+        const body = document.body;
+
+        // 1. Verifica se já existe uma preferência salva ao carregar a página
+        const temaSalvo = localStorage.getItem('tema');
+
+        if (temaSalvo === 'light') {
+            body.classList.add('light-mode');
+            if (btn) btn.innerText = "Modo Escuro";
+        }
+
+        // 2. Lógica do clique no botão
+        if (btn) {
+            btn.addEventListener('click', () => {
+                body.classList.toggle('light-mode');
+
+                // 3. Salva a escolha do usuário no "banco de dados" do navegador
+                if (body.classList.contains('light-mode')) {
+                    localStorage.setItem('tema', 'light');
+                    btn.innerText = "Modo Escuro";
+                } else {
+                    localStorage.setItem('tema', 'dark');
+                    btn.innerText = "Modo Claro";
+                }
+            });
+        }
+    });
+</script>
+</body>
+
+</html>
